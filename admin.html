@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – Upload Scholarship</title>
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f5f7ff;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        /* ===== CARD ===== */
+        .admin-card {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .admin-card h2 {
+            text-align: center;
+            color: #4f46e5;
+            margin-bottom: 20px;
+        }
+
+        .admin-card input,
+        .admin-card textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .admin-card input:focus,
+        .admin-card textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79,70,229,0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 14px;
+            background: #e0e7ff;
+            font-size: 14px;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>Admin – Upload Scholarship</h1>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+    <div class="admin-card">
+        <h2>Add New Scholarship</h2>
+
+        <input type="text" id="title" placeholder="Scholarship Title">
+        <textarea id="desc" rows="4" placeholder="Scholarship Description"></textarea>
+
+        <button class="btn" onclick="uploadScholarship()">Upload Scholarship</button>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Scholarship Management System
+</footer>
+
+<!-- SCRIPT -->
+<script>
+    function uploadScholarship() {
+        const title = document.getElementById("title").value.trim();
+        const desc = document.getElementById("desc").value.trim();
+
+        if (title === "" || desc === "") {
+            alert("Please fill all the details");
+            return;
+        }
+
+        let scholarships = JSON.parse(localStorage.getItem("scholarships")) || [];
+        scholarships.push({ title, desc });
+        localStorage.setItem("scholarships", JSON.stringify(scholarships));
+
+        alert("Scholarship uploaded successfully!");
+
+        document.getElementById("title").value = "";
+        document.getElementById("desc").value = "";
+    }
+</script>
+
+</body>
+</html>

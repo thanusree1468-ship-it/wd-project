@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Edit button */
+        .edit-btn {
+            margin-top: 15px;
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            background: #4f46e5;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #3730a3;
+        }
+
+        /* Edit form */
+        .edit-form {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .edit-form input {
+            width: 80%;
+            max-width: 300px;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Profile</h1>
+    <nav class="nav-buttons">
+        <a href="index.html">Home</a>
+        <a href="scholarships.html">Scholarships</a>
+        <a href="profile.html" class="active">My Profile</a>
+        <a href="references.html">References</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<div class="section" style="text-align:center">
+
+    <img class="profile-img" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+
+    <h2 id="studentName">Student Name</h2>
+    <p id="studentEmail">Email: student@gmail.com</p>
+    <p id="studentCourse">Course: B.Tech</p>
+
+    <button class="edit-btn" onclick="openEdit()">Edit Profile</button>
+
+    <!-- EDIT FORM -->
+    <div class="edit-form" id="editForm">
+        <input type="text" id="editName" placeholder="Enter Name">
+        <input type="email" id="editEmail" placeholder="Enter Email">
+        <input type="text" id="editCourse" placeholder="Enter Course">
+
+        <button class="edit-btn" onclick="updateProfile()">Update</button>
+        <p class="error" id="errorMsg"></p>
+    </div>
+
+    <div class="profile-stats">
+        <div><h3>7</h3><p>Scholarships</p></div>
+        <div><h3>1</h3><p>Applied</p></div>
+        <div><h3>Pending</h3><p>Status</p></div>
+    </div>
+</div>
+
+
+
+<footer style="position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; padding: 15px; background: #e0e7ff;">
+    © 2025 Scholarship Management System
+</footer>
+
+<script>
+    function openEdit() {
+        document.getElementById("editForm").style.display = "block";
+
+        // Pre-fill existing values
+        document.getElementById("editName").value =
+            document.getElementById("studentName").innerText;
+
+        document.getElementById("editEmail").value =
+            document.getElementById("studentEmail").innerText.replace("Email: ", "");
+
+        document.getElementById("editCourse").value =
+            document.getElementById("studentCourse").innerText.replace("Course: ", "");
+    }
+
+    function updateProfile() {
+        const name = document.getElementById("editName").value.trim();
+        const email = document.getElementById("editEmail").value.trim();
+        const course = document.getElementById("editCourse").value.trim();
+        const error = document.getElementById("errorMsg");
+
+        // Validation
+        if (name.length < 3) {
+            error.textContent = "Name should not be less than 3 letters";
+            return;
+        }
+
+        // Update values
+        document.getElementById("studentName").innerText = name;
+        document.getElementById("studentEmail").innerText = "Email: " + email;
+        document.getElementById("studentCourse").innerText = "Course: " + course;
+
+        error.textContent = "";
+        document.getElementById("editForm").style.display = "none";
+
+        alert("Profile updated successfully!");
+    }
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | ScholarSync</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===== GLOBAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #f5f7ff;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 22px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== REGISTER CARD ===== */
+        .register-card {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+            animation: fadeUp 0.5s ease;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            color: #4f46e5;
+            margin-bottom: 18px;
+        }
+
+        .register-card input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .register-card input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79,70,229,0.4);
+        }
+
+        /* ===== ERROR ===== */
+        .error {
+            color: red;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* ===== LOGIN LINK ===== */
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #4f46e5;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 14px;
+            background: #e0e7ff;
+            font-size: 14px;
+        }
+
+        /* ===== ANIMATION ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 450px) {
+            .register-card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>SCHOLARSYNC</header>
+
+<main>
+    <div class="register-card">
+        <h2>Create Account</h2>
+
+        <p id="error" class="error"></p>
+
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="email" id="email" placeholder="Gmail ID">
+        <input type="password" id="password" placeholder="Password">
+        <input type="password" id="confirm" placeholder="Confirm Password">
+
+        <button class="btn" onclick="register()">Register</button>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+</main>
+
+<footer>© 2025 Scholarship Management System</footer>
+
+<script>
+    function register() {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const confirm = document.getElementById("confirm").value.trim();
+        const error = document.getElementById("error");
+
+        if (name === "" || email === "" || password === "" || confirm === "") {
+            error.textContent = "Please fill all the details";
+            return;
+        }
+
+        if (password !== confirm) {
+            error.textContent = "Passwords do not match";
+            return;
+        }
+
+        // Save user (temporary – frontend only)
+        localStorage.setItem("userEmail", email);
+        localStorage.setItem("userPassword", password);
+
+        alert("Registration successful! Please login.");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>
